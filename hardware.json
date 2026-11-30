@@ -9,6 +9,11 @@
     "unit": "GPU",
     "aliases": []
   },
+  "mac-mini-m4": {
+    "name": "Mac mini (M4)",
+    "unit": "Mac",
+    "aliases": ["Apple M4", "M4", "Mac mini M4 24GB"]
+  },
   "mac-mini-m4-pro": {
     "name": "Mac mini (M4 Pro)",
     "unit": "Mac",
