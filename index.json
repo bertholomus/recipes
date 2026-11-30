@@ -14,6 +14,14 @@
       "name": "RTX 5090",
       "unit": "GPU",
       "aliases": []
+    },
+    "mac-mini-m4-pro": {
+      "name": "Mac mini (M4 Pro)",
+      "unit": "Mac",
+      "aliases": [
+        "Apple M4 Pro",
+        "M4 Pro"
+      ]
     }
   },
   "recipes": [
@@ -2655,6 +2663,182 @@
       }
     },
     {
+      "id": "inkling-2-mini-exlr8-tessera-1x-spark",
+      "path": "inkling-2-mini/dgx-spark/1x/exlr8-tessera",
+      "url": "https://github.com/kindlingai/recipes/tree/main/inkling-2-mini/dgx-spark/1x/exlr8-tessera",
+      "model": "inkling-2-mini",
+      "hardware": "dgx-spark",
+      "hardware_name": "DGX Spark (GB10)",
+      "count": 1,
+      "variant": "exlr8-tessera",
+      "status": "stable",
+      "updated_at": "2026-11-30T11:05:13-06:00",
+      "kindling": {
+        "version": 1,
+        "id": "inkling-2-mini-exlr8-tessera-1x-spark",
+        "status": "stable",
+        "title": "Inkling-2-Mini",
+        "variant": "Tessera · EXLR8 bit225, FP8 KV, DFlash",
+        "summary": "Inkling-2-Mini EXLR8 bit225 on a single NVIDIA DGX Spark (GB10, 128 GB) with Tessera CUDA + DFlash: official 3x head-to-head RealMark RIPAL 1,509.5 mean / 1,512.0 median (+24.0% mean / +24.5% median vs gr8 v1.7.1, 3/3 wins, 3.2x smaller RAM footprint), 90.8 Code / 113.3 JSON / 116.1 Math tok/s shallow C=1 decode, 370.7 tok/s C=8 sum decode, 3,238 tok/s 32K prefill, and 93.10% pooled on 1,362-task eval.",
+        "model": "kindlingai/inkling-2-mini-exlr8-bit225",
+        "weights_commit": "13a7cf934dfa21be1c3bc897c76a3bc967bee98f",
+        "hardware": "DGX Spark (GB10)",
+        "stack": [
+          "Tessera",
+          "exlr8",
+          "DFlash",
+          "MXFP8",
+          "FP8 KV"
+        ],
+        "default_config": "tp1-bit225",
+        "configs": [
+          {
+            "id": "tp1-bit225",
+            "label": "TP=1 · EXLR8 bit225 · FP8 KV",
+            "nodes": 1,
+            "decode": {
+              "code": 90.8,
+              "prose": 58.0,
+              "structured": 113.3
+            },
+            "decode_extra": {
+              "math": 116.1
+            },
+            "prefill": [
+              {
+                "context": 4096,
+                "tps": 2333
+              },
+              {
+                "context": 8192,
+                "tps": 2830
+              },
+              {
+                "context": 16384,
+                "tps": 3175
+              },
+              {
+                "context": 32768,
+                "tps": 3238
+              }
+            ],
+            "concurrency": [
+              {
+                "streams": 1,
+                "aggregate_tps": 90.8,
+                "per_stream_tps": 90.8,
+                "ttft_p50_s": 0.16
+              },
+              {
+                "streams": 2,
+                "aggregate_tps": 174.0,
+                "per_stream_tps": 87.0,
+                "ttft_p50_s": 0.29
+              },
+              {
+                "streams": 4,
+                "aggregate_tps": 231.8,
+                "per_stream_tps": 57.9,
+                "ttft_p50_s": 0.47
+              },
+              {
+                "streams": 6,
+                "aggregate_tps": 307.3,
+                "per_stream_tps": 51.2,
+                "ttft_p50_s": 0.72
+              },
+              {
+                "streams": 8,
+                "aggregate_tps": 370.7,
+                "per_stream_tps": 46.3,
+                "ttft_p50_s": 0.55
+              }
+            ],
+            "max_context": 131072,
+            "kv_pool_tokens": 786432,
+            "max_concurrent": 6,
+            "lowest_mem_available_gib": 83.7,
+            "quality": [
+              {
+                "name": "Official 3x H2H RealMark (RIPAL)",
+                "value": "1,509.5 mean / 1,512.0 med (+24.0% vs gr8 v1.7.1, 3/3 wins)"
+              },
+              {
+                "name": "1,362-task eval (bit225)",
+                "value": "93.10% pooled · 0.036584 KL vs BF16"
+              }
+            ],
+            "notes": "Measured 2026-11-30 on 1x NVIDIA DGX Spark (GB10, 128 GB) with Tessera CUDA (EXLR8 bit225, MXFP8 weights, BF16 operand, FP8 KV, adaptive DFlash block=8, 6x 131K slots = 786,432 KV tokens, 83.7 GiB MemAvailable floor). Official 3x H2H RealMark: 1,512.0 / 1,562.5 / 1,454.1 (mean 1,509.5) vs gr8 v1.7.1 1,250.1 / 1,214.3 / 1,187.6 (mean 1,217.4). For higher context/concurrency on 128 GB RAM, Tessera sizing verifies up to 12x 262K or 6x 524K slots (3.15M KV tokens, ~52-54 GiB headroom)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inkling-2-mini-exlr8-tessera-1x-mac-mini-m4-pro",
+      "path": "inkling-2-mini/mac-mini-m4-pro/1x/exlr8-tessera",
+      "url": "https://github.com/kindlingai/recipes/tree/main/inkling-2-mini/mac-mini-m4-pro/1x/exlr8-tessera",
+      "model": "inkling-2-mini",
+      "hardware": "mac-mini-m4-pro",
+      "hardware_name": "Mac mini (M4 Pro)",
+      "count": 1,
+      "variant": "exlr8-tessera",
+      "status": "stable",
+      "updated_at": "2026-11-30T11:05:13-06:00",
+      "kindling": {
+        "version": 1,
+        "id": "inkling-2-mini-exlr8-tessera-1x-mac-mini-m4-pro",
+        "status": "stable",
+        "title": "Inkling-2-Mini",
+        "variant": "Tessera Metal · EXLR8 bit225, DFlash",
+        "summary": "Inkling-2-Mini EXLR8 bit225 on an Apple Mac mini (M4 Pro) with native Tessera Metal + DFlash speculative decoding: 34.3 tok/s single-stream decode (0.49s TTFT), 61.6 tok/s 4-stream aggregate decode (0.82s TTFT), and 93.10% pooled on 1,362-task eval.",
+        "model": "kindlingai/inkling-2-mini-exlr8-bit225",
+        "weights_commit": "13a7cf934dfa21be1c3bc897c76a3bc967bee98f",
+        "hardware": "Mac mini (M4 Pro)",
+        "stack": [
+          "Tessera",
+          "Metal",
+          "exlr8",
+          "DFlash"
+        ],
+        "default_config": "metal-bit225",
+        "configs": [
+          {
+            "id": "metal-bit225",
+            "label": "Metal · EXLR8 bit225 · DFlash",
+            "nodes": 1,
+            "decode": {
+              "code": 34.3,
+              "prose": 34.3,
+              "structured": 34.3
+            },
+            "concurrency": [
+              {
+                "streams": 1,
+                "aggregate_tps": 34.3,
+                "per_stream_tps": 34.3,
+                "ttft_p50_s": 0.49
+              },
+              {
+                "streams": 4,
+                "aggregate_tps": 61.6,
+                "per_stream_tps": 15.4,
+                "ttft_p50_s": 0.82
+              }
+            ],
+            "max_context": 32768,
+            "max_concurrent": 4,
+            "quality": [
+              {
+                "name": "1,362-task eval (bit225)",
+                "value": "93.10% pooled · 0.036584 KL vs BF16"
+              }
+            ],
+            "notes": "Measured 2026-11-29 on Apple Mac mini (M4 Pro) with native Tessera Metal + DFlash speculative decoding (EXLR8 bit225). Live 1x real-time captures: C=1 34.3 tok/s decode (0.49s TTFT, 380 tokens in 11.54s), C=4 61.6 tok/s aggregate (0.82s TTFT, 1,360 tokens in 22.07s)."
+          }
+        ]
+      }
+    },
+    {
       "id": "inkling-2-mini-exlr8-1x-rtx5090",
       "path": "inkling-2-mini/rtx-5090/1x/exlr8-gr8",
       "url": "https://github.com/kindlingai/recipes/tree/main/inkling-2-mini/rtx-5090/1x/exlr8-gr8",
@@ -2926,6 +3110,100 @@
               }
             ],
             "notes": "bit225 fast preset (2.25 bpw, 13.37 GB device image, 0 extra weight bytes: 2,304 K2 + 768 loop-core K3 experts) + bundled DFlash (MTP=7) with speed flags (PROFILE=bit225-fast: GR8_INK2_MX8_DENSE=1, GR8_INK2_MX8_LM_HEAD=1, GR8_S2_ADAPT=1). Dedicated 32 GB RTX 5090 fits 4 x 81,920 = 327K KV pool in fast mode (28.58 GiB @ PREFILL=4096) or 4 x 90,112 = 360K in standard mode (VARIANT=bit225: 436.3 Math / 384.1 JSON / 604.8 Counting tok/s, 385K x 1 long). Prefill sweep measured 2026-11-26 at PREFILL=4096 GR8_INK2_PF_MX8_MOE=3 (k2, identical dense/attention/loop prefill path; 2-slot mode=4 reaches 10,454 tok/s @ 4K and 6,258 @ 128K)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inkling-2-mini-exlr8-tessera-1x-rtx5090",
+      "path": "inkling-2-mini/rtx-5090/1x/exlr8-tessera",
+      "url": "https://github.com/kindlingai/recipes/tree/main/inkling-2-mini/rtx-5090/1x/exlr8-tessera",
+      "model": "inkling-2-mini",
+      "hardware": "rtx-5090",
+      "hardware_name": "RTX 5090",
+      "count": 1,
+      "variant": "exlr8-tessera",
+      "status": "stable",
+      "updated_at": "2026-11-30T11:05:13-06:00",
+      "kindling": {
+        "version": 1,
+        "id": "inkling-2-mini-exlr8-tessera-1x-rtx5090",
+        "status": "stable",
+        "title": "Inkling-2-Mini",
+        "variant": "Tessera · EXLR8 bit225, FP8 KV, DFlash",
+        "summary": "Inkling-2-Mini EXLR8 bit225 on a single NVIDIA RTX 5090 (32 GB) with Tessera CUDA + DFlash: 504.7 Math / 426.0 JSON / 343.8 Code / 249.1 Prose tok/s C=1 decode, 597.2 C=4 / 821.8 C=6 thinking sum decode (659.5 agg), 13,470 tok/s 16K / 13,029 tok/s 32K prefill, 27.98 GiB VRAM loaded across 6 concurrent slots, and 93.10% pooled on 1,362-task eval.",
+        "model": "kindlingai/inkling-2-mini-exlr8-bit225",
+        "weights_commit": "13a7cf934dfa21be1c3bc897c76a3bc967bee98f",
+        "hardware": "RTX 5090 (32 GB)",
+        "stack": [
+          "Tessera",
+          "exlr8",
+          "DFlash",
+          "MXFP8",
+          "FP8 KV"
+        ],
+        "default_config": "1gpu-bit225",
+        "configs": [
+          {
+            "id": "1gpu-bit225",
+            "label": "1 GPU · EXLR8 bit225 · FP8 KV",
+            "nodes": 1,
+            "decode": {
+              "code": 343.8,
+              "prose": 249.1,
+              "structured": 426.0
+            },
+            "decode_extra": {
+              "math": 504.7
+            },
+            "prefill": [
+              {
+                "context": 4096,
+                "tps": 5809
+              },
+              {
+                "context": 8192,
+                "tps": 8925
+              },
+              {
+                "context": 16384,
+                "tps": 13470
+              },
+              {
+                "context": 32768,
+                "tps": 13029
+              }
+            ],
+            "concurrency": [
+              {
+                "streams": 1,
+                "aggregate_tps": 343.8,
+                "per_stream_tps": 343.8,
+                "ttft_p50_s": 0.056
+              },
+              {
+                "streams": 4,
+                "aggregate_tps": 597.2,
+                "per_stream_tps": 149.3,
+                "ttft_p50_s": 0.355
+              },
+              {
+                "streams": 6,
+                "aggregate_tps": 821.8,
+                "per_stream_tps": 137.0,
+                "ttft_p50_s": 0.416
+              }
+            ],
+            "max_context": 32768,
+            "kv_pool_tokens": 196608,
+            "max_concurrent": 6,
+            "quality": [
+              {
+                "name": "1,362-task eval (bit225)",
+                "value": "93.10% pooled · 0.036584 KL vs BF16"
+              }
+            ],
+            "notes": "Measured 2026-11-30 on 1x NVIDIA GeForce RTX 5090 (32 GB) with Tessera CUDA (EXLR8 bit225, MXFP8 weights, BF16 operand, FP8 KV, DFlash block=8, 6 concurrent slots, 27.98 GiB VRAM loaded, 25.55s cold boot). C=1 decode: 504.7 Math / 426.0 JSON / 343.8 Code / 249.1 Prose tok/s; C=4 597.2 sum (400.1 e2e agg); C=6 thinking 821.8 sum (659.5 e2e agg); prefill 13,470 tok/s @ 16K / 13,029 tok/s @ 32K."
           }
         ]
       }
