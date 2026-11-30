@@ -4,7 +4,7 @@
   "status": "stable",
   "title": "Qwen3.8-27B",
   "variant": "Tessera Metal · EXLR8 bit235, MTP, Vision",
-  "summary": "Dense Qwen3.8-27B EXLR8 bit235 on a stock 24 GB Apple Mac mini (M4) with native Tessera Metal, 262K context, 4 slots, headless MTP speculative decoding, and optional BF16 vision: 15.3 tok/s code, 18.6 tok/s structured, 24.3 tok/s 4-stream aggregate, and 10/10 thinking QA (0.1216 KLD vs BF16).",
+  "summary": "Dense Qwen3.8-27B EXLR8 bit235 on a stock 24 GB Apple Mac mini (M4) with native Tessera Metal, 262K context, 4 slots, headless MTP speculative decoding, and native BF16 vision on by default: 15.3 tok/s code, 18.6 tok/s structured, 24.3 tok/s 4-stream aggregate, and 10/10 thinking QA (0.1216 KLD vs BF16).",
   "model": "kindlingai/qwen3.8-27b-exlr8-bit235",
   "weights_commit": "1ec7bc566c458e88695bd7f11e5b3463c5b67d06",
   "hardware": "Mac mini (M4)",
@@ -85,7 +85,7 @@
           "value": "PASS (3/3 spatial, PNG OCR, 12 GB live)"
         }
       ],
-      "notes": "Measured 2026-11-30 on a stock 24 GB Apple Mac mini (M4) with native Tessera Metal (kindlingai/tessera v0.4.15 + #1340/#1341/#1377) on EXLR8 bit235 (kindlingai/qwen3.8-27b-exlr8-bit235@1ec7bc56): --manifest bit235 --head-dtype int4_g32 --kv-dtype fp8 --max-model-len 262144 --kv-cache-tokens 262144 --slots 4 --max-batch-rows 512 --mtp 7 --spec-adaptive. All decode numbers are streaming pure-decode tok/s (excluding TTFT). Concurrency reports C=1 prose (10.73) and C=2/3/4 mixed prose+code+math+JSON (18.24/23.67/24.34 tok/s; prose-only C=2/3/4 is 16.23/20.46/21.63 tok/s; 6-on-4 queue 6/6 OK in 21.63 s). Resident footprint: 10 GB text-only, 12 GB with optional 896 MiB BF16 vision shard (tesserax size: 18.92 GB <= 19.07 GB, fits: true)."
+      "notes": "Measured 2026-11-30 on a stock 24 GB Apple Mac mini (M4) with native Tessera Metal (kindlingai/tessera v0.4.15 + #1340/#1341/#1377) on EXLR8 bit235 (kindlingai/qwen3.8-27b-exlr8-bit235@1ec7bc56): --manifest bit235 --head-dtype int4_g32 --kv-dtype fp8 --max-model-len 262144 --kv-cache-tokens 262144 --slots 4 --max-batch-rows 512 --mtp 7 --spec-adaptive. All decode numbers are streaming pure-decode tok/s (excluding TTFT). Concurrency reports C=1 prose (10.73) and C=2/3/4 mixed prose+code+math+JSON (18.24/23.67/24.34 tok/s; prose-only C=2/3/4 is 16.23/20.46/21.63 tok/s; 6-on-4 queue 6/6 OK in 21.63 s). Resident footprint: 12 GB with the 896 MiB BF16 vision shard (default), 10 GB text-only (tesserax size, text + MTP: 18.92 GB <= 19.07 GB, fits: true)."
     }
   ]
 }
