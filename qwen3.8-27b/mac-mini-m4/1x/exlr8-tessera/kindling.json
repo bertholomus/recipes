@@ -85,7 +85,7 @@
           "value": "PASS (3/3 spatial, PNG OCR, 12 GB live)"
         }
       ],
-      "notes": "Measured 2026-11-30 on a stock 24 GB Apple Mac mini (M4) with native Tessera Metal (kindlingai/tessera v0.4.15 + #1340/#1341/#1377) on EXLR8 bit235 (kindlingai/qwen3.8-27b-exlr8-bit235@1ec7bc56): --manifest bit235 --head-dtype int4_g32 --kv-dtype fp8 --max-model-len 262144 --kv-cache-tokens 262144 --slots 4 --max-batch-rows 512 --mtp 7 --spec-adaptive. All decode numbers are streaming pure-decode tok/s (excluding TTFT). Concurrency reports C=1 prose (10.73) and C=2/3/4 mixed prose+code+math+JSON (18.24/23.67/24.34 tok/s; prose-only C=2/3/4 is 16.23/20.46/21.63 tok/s; 6-on-4 queue 6/6 OK in 21.63 s). Resident footprint: 12 GB with the 896 MiB BF16 vision shard (default), 10 GB text-only (tesserax size, text + MTP: 18.92 GB <= 19.07 GB, fits: true)."
+      "notes": "Measured 2026-11-30 on a stock 24 GB Apple Mac mini (M4) with native Tessera Metal (kindlingai/tessera v0.4.16, 0e31c2a2; decode/QA receipts collected on v0.4.15 + #1340/#1341 and vision/concurrency verified on v0.4.16) on EXLR8 bit235 (kindlingai/qwen3.8-27b-exlr8-bit235@1ec7bc56): --manifest bit235 --head-dtype int4_g32 --kv-dtype fp8 --max-model-len 262144 --kv-cache-tokens 262144 --slots 4 --max-batch-rows 512 --mtp 7 --spec-adaptive. All decode numbers are streaming pure-decode tok/s (excluding TTFT). Concurrency reports C=1 prose (10.73) and C=2/3/4 mixed prose+code+math+JSON (18.24/23.67/24.34 tok/s; prose-only C=2/3/4 is 16.23/20.46/21.63 tok/s; 6-on-4 queue 6/6 OK in 21.63 s). Resident footprint: 12 GB with the 896 MiB BF16 vision shard (default), 10 GB text-only (tesserax size, text + MTP: 18.92 GB <= 19.07 GB, fits: true)."
     }
   ]
 }

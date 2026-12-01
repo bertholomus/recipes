@@ -6,7 +6,7 @@ Native Apple Silicon Metal inference for dense **Qwen3.8-27B (EXLR8 `bit235`)** 
 
 ## Results
 
-All decode numbers below are streaming pure-decode tok/s (excluding TTFT), measured on a stock 24 GB Apple M4 Mac mini with `kindlingai/tessera` (`#1340` + `#1341` + `#1377`):
+All decode numbers below are streaming pure-decode tok/s (excluding TTFT), measured on a stock 24 GB Apple M4 Mac mini with `kindlingai/tessera` `v0.4.16` (`0e31c2a2`, incl. `#1340`, `#1341`, `#1377`):
 
 - **Single-Stream Decode (C=1, warm):** **`15.3 tok/s`** code (`18.7 tok/s` Python QA), **`18.6 tok/s`** structured JSON, **`16.5 tok/s`** math, **`10.7–12.2 tok/s`** prose (`11.9 tok/s` CJK).
 - **Concurrent Batched Decode (C=1..4):** **`10.7` → `18.2` (`9.1/s`) → `23.7` (`7.9/s`) → `24.3 tok/s` (`6.1/s`, peak `7.6/s`)** on mixed workloads (`21.6 tok/s` prose-only at C=4; `6/6` queued requests pass on `4` slots in `21.6 s`).
@@ -16,10 +16,12 @@ All decode numbers below are streaming pure-decode tok/s (excluding TTFT), measu
 
 ## Quickstart
 
-1. Install **Tessera** `v0.4.16+` (native vision; `v0.4.15` runs text + MTP only) from [kindlingai/tessera](https://github.com/kindlingai/tessera) on macOS:
+1. Install **Tessera** `v0.4.16+` (prebuilt Apple Silicon release binary from [kindlingai/tessera releases](https://github.com/kindlingai/tessera/releases), or build from source on macOS):
 
 ```bash
-cargo build --release --features metal --bin tesserax
+curl -fsSL https://github.com/kindlingai/tessera/releases/download/v0.4.16/install.sh | sh
+# or build from source:
+# cargo build --release --features metal --bin tesserax
 ```
 
 2. Download the EXLR8 `bit235` weights from [kindlingai/qwen3.8-27b-exlr8-bit235](https://huggingface.co/kindlingai/qwen3.8-27b-exlr8-bit235) (`14.21 GB` with vision; add `--exclude "dense/exlr8-extra-vision.safetensors"` for text + MTP only, `13.27 GB`):
