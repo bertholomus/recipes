@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "hy4-flash-exlr8-tessera-1x-rtx-pro-6000",
+  "status": "stable",
+  "title": "Hy4-flash",
+  "variant": "Tessera \u00b7 EXLR8 bit350-v3, FP8 KV, DFly2, 1M ctx",
+  "summary": "Hy4-flash (220B-A12B, 63.5B Engram + ViT + DFly2) EXLR8 bit350-v3 on a single NVIDIA RTX PRO 6000 Blackwell (96 GB) with Tessera: 161.5 tok/s code, 75.8 tok/s prose, 195.8 tok/s structured, 212.7 tok/s counting decode via built-in DFly2 (k=5, 3.13x vs non-speculative), 1,627 / 1,292 / 622 tok/s cold prefill (8K/32K/128K), full 1M (1,048,576) FP8 KV context, and native BF16 vision in 91,988 MiB / 97,887 MiB VRAM (5.76 GiB headroom).",
+  "model": "kindlingai/Hy4-flash-exlr8-k2-k3-k4",
+  "weights_commit": "e423a8517d2ea804d40bece8ec4929e6ff7f73b9",
+  "hardware": "RTX PRO 6000 Blackwell (96 GB)",
+  "stack": [
+    "Tessera",
+    "exlr8",
+    "DFly2",
+    "FP8 KV",
+    "Vision"
+  ],
+  "default_config": "bit350-v3-1m",
+  "configs": [
+    {
+      "id": "bit350-v3-1m",
+      "label": "EXLR8 bit350-v3 \u00b7 1M FP8 KV \u00b7 DFly2",
+      "nodes": 1,
+      "decode": {
+        "code": 161.5,
+        "prose": 75.8,
+        "structured": 195.8
+      },
+      "prefill": [
+        {
+          "context": 8192,
+          "tps": 1627
+        },
+        {
+          "context": 32768,
+          "tps": 1292
+        },
+        {
+          "context": 131072,
+          "tps": 622
+        }
+      ],
+      "concurrency": [
+        {
+          "streams": 1,
+          "aggregate_tps": 97.4,
+          "per_stream_tps": 109.9,
+          "ttft_p50_s": 0.11
+        },
+        {
+          "streams": 2,
+          "aggregate_tps": 126.3,
+          "per_stream_tps": 145.7,
+          "ttft_p50_s": 2.4
+        },
+        {
+          "streams": 4,
+          "aggregate_tps": 117.5,
+          "per_stream_tps": 133.2,
+          "ttft_p50_s": 5.14
+        }
+      ],
+      "max_context": 1048576,
+      "kv_pool_tokens": 1048576,
+      "max_concurrent": 1,
+      "lowest_mem_available_gib": 5.76,
+      "quality": [
+        {
+          "name": "DFly2 greedy parity (--mtp 5 vs --mtp 0)",
+          "value": "Exact match (443/443 chars, 128 tok)"
+        },
+        {
+          "name": "Long-context needle (~28.7K tokens)",
+          "value": "PASS (exact passkey recall)"
+        },
+        {
+          "name": "Native vision + DFly2 E2E",
+          "value": "PASS (72.25 tok/s)"
+        }
+      ],
+      "notes": "Measured 2026-12-01 on 1x NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (96 GB, sm_120) with Tessera (main 5a8e9123 + PR #1514 GroupIndex/DFly2 peek-commit + PR #1515 exact TrellisMix slot sizing), EXLR8 bit350-v3 (78.93 GB weights, -18.58 GB vs worst-case TrellisMix sizing), 1M (1,048,576) FP8 KV, DFly2 (--mtp 5), native vision-bf16, and Engram table on host RAM. Live VRAM 91,988 / 97,887 MiB (5.76 GiB free), warm boot 40.7 s. Official bench.py --effort no_think: 161.5 code / 75.8 prose / 195.8 structured / 212.7 counting tok/s, 1,627 / 1,292 / 622 tok/s cold prefill (8K/32K/128K), 0 suspect replies.",
+      "decode_extra": {
+        "counting": 212.7
+      }
+    }
+  ]
+}

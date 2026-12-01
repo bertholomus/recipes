@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "hy4-flash-exlr8-tessera-2x-spark",
+  "status": "stable",
+  "title": "Hy4-flash",
+  "variant": "Tessera \u00b7 TP=2 EXLR8 k4, FP8 KV, 4x1M slots",
+  "summary": "Hy4-flash (220B-A12B, 63.5B Engram + ViT) EXLR8 all-K4 tensor-parallel (TP=2) across 2x NVIDIA DGX Sparks (256 GB total) over dual-lane 400GbE ARX RoCEv2 with Tessera: 4 dedicated 1M-context slots (4,194,304 FP8 KV tokens, 30 GiB MemAvailable headroom per Spark), 668 / 487 / 193 tok/s cold prefill (8K/32K/128K), 14.6 / 24.3 / 34.3 tok/s continuous-batched C=1/2/4 decode (0.55 s p50 TTFT at C=4), exact 28.7K needle recall, plus optional single-stream DFly2 (--mtp 5) at 47.2 code / 22.2 prose / 59.4 structured tok/s.",
+  "model": "kindlingai/Hy4-flash-exlr8-k2-k3-k4",
+  "weights_commit": "e423a8517d2ea804d40bece8ec4929e6ff7f73b9",
+  "hardware": "DGX Spark (GB10)",
+  "stack": [
+    "Tessera",
+    "exlr8",
+    "TP=2",
+    "ARX RoCEv2",
+    "FP8 KV"
+  ],
+  "default_config": "tp2-k4-4x1m",
+  "configs": [
+    {
+      "id": "tp2-k4-4x1m",
+      "label": "TP=2 \u00b7 EXLR8 k4 \u00b7 4x1M FP8 KV",
+      "nodes": 2,
+      "decode": {
+        "code": 14.8,
+        "prose": 14.7,
+        "structured": 15.0
+      },
+      "decode_extra": {
+        "counting": 15.5
+      },
+      "prefill": [
+        {
+          "context": 8192,
+          "tps": 668
+        },
+        {
+          "context": 32768,
+          "tps": 487
+        },
+        {
+          "context": 131072,
+          "tps": 193
+        }
+      ],
+      "concurrency": [
+        {
+          "streams": 1,
+          "aggregate_tps": 14.6,
+          "per_stream_tps": 14.6,
+          "ttft_p50_s": 0.21
+        },
+        {
+          "streams": 2,
+          "aggregate_tps": 24.3,
+          "per_stream_tps": 13.2,
+          "ttft_p50_s": 0.58
+        },
+        {
+          "streams": 4,
+          "aggregate_tps": 34.3,
+          "per_stream_tps": 11.1,
+          "ttft_p50_s": 0.55
+        }
+      ],
+      "max_context": 1048576,
+      "kv_pool_tokens": 4194304,
+      "max_concurrent": 4,
+      "lowest_mem_available_gib": 30.0,
+      "quality": [
+        {
+          "name": "Long-context needle (~28.7K tokens)",
+          "value": "PASS (exact passkey recall)"
+        },
+        {
+          "name": "EXLR8 k4 calibration (BF16 dense)",
+          "value": "0.0927 HF2200 KLD, 91.45% top-1"
+        },
+        {
+          "name": "Suspect character check (bench.py)",
+          "value": "PASS (0 suspect replies)"
+        }
+      ],
+      "notes": "Measured 2026-12-01 on 2x NVIDIA DGX Spark (GB10, 128 GB each, sm_121) linked over dual-lane 200GbE ConnectX-7 RoCEv2 (--moe tp --sums arx) with Tessera (main 5a8e9123 + PR #1514 + PR #1515 + PR #1517), EXLR8 all-K4, 4x1M (4,194,304) FP8 KV tokens, 56.6 s warm boot, 32 GiB available after boot and 30 GiB lowest MemAvailable per Spark post-128K prefill. Official bench.py --effort no_think: 14.8 code / 14.7 prose / 15.0 structured / 15.5 counting tok/s C=1, 14.6 / 24.3 / 34.3 tok/s C=1/2/4 continuous batching, 668 / 487 / 193 tok/s cold prefill (8K/32K/128K), 28.7K needle PASS, 0 suspect replies. Optional single-stream DFly2 (--slots 1 --mtp 5) measured on the same 2x Spark pair at 47.2 code / 22.2 prose / 59.4 structured / 64.5 counting tok/s on short-context decode (long-context TP=2 --mtp 5 currently awaits deterministic MoE prefill reduction in cuda-rocm-trellis/src/prefill.cu)."
+    }
+  ]
+}

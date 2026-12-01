@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "id": "hy4-flash-exlr8-tessera-1x-spark",
+  "status": "stable",
+  "title": "Hy4-flash",
+  "variant": "Tessera \u00b7 EXLR8 k4, FP8 KV, DFly2, 1M ctx",
+  "summary": "Hy4-flash (220B-A12B, 63.5B Engram + ViT + DFly2) EXLR8 all-K4 on a single NVIDIA DGX Spark (GB10, 128 GB) with Tessera: 38.9 tok/s code, 17.7 tok/s prose, 48.1 tok/s structured, 53.6 tok/s counting decode via built-in DFly2 (k=5), 496 / 380 / 174 tok/s cold prefill (8K/32K/128K), full 1M (1,048,576) FP8 KV context, and native BF16 vision with 4.0 GiB MemAvailable post-128K prefill.",
+  "model": "kindlingai/Hy4-flash-exlr8-k2-k3-k4",
+  "weights_commit": "e423a8517d2ea804d40bece8ec4929e6ff7f73b9",
+  "hardware": "DGX Spark (GB10)",
+  "stack": [
+    "Tessera",
+    "exlr8",
+    "DFly2",
+    "FP8 KV",
+    "Vision"
+  ],
+  "default_config": "tp1-k4-1m",
+  "configs": [
+    {
+      "id": "tp1-k4-1m",
+      "label": "TP=1 \u00b7 EXLR8 k4 \u00b7 1M FP8 KV \u00b7 DFly2",
+      "nodes": 1,
+      "decode": {
+        "code": 38.9,
+        "prose": 17.7,
+        "structured": 48.1
+      },
+      "decode_extra": {
+        "counting": 53.6
+      },
+      "prefill": [
+        {
+          "context": 8192,
+          "tps": 496
+        },
+        {
+          "context": 32768,
+          "tps": 380
+        },
+        {
+          "context": 131072,
+          "tps": 174
+        }
+      ],
+      "concurrency": [
+        {
+          "streams": 1,
+          "aggregate_tps": 22.7,
+          "per_stream_tps": 25.6,
+          "ttft_p50_s": 0.34
+        },
+        {
+          "streams": 2,
+          "aggregate_tps": 28.5,
+          "per_stream_tps": 34.2,
+          "ttft_p50_s": 9.72
+        },
+        {
+          "streams": 4,
+          "aggregate_tps": 28.4,
+          "per_stream_tps": 33.2,
+          "ttft_p50_s": 22.91
+        }
+      ],
+      "max_context": 1048576,
+      "kv_pool_tokens": 1048576,
+      "max_concurrent": 1,
+      "lowest_mem_available_gib": 4.0,
+      "quality": [
+        {
+          "name": "EXLR8 k4 calibration (BF16 dense)",
+          "value": "0.0927 HF2200 KLD, 91.45% top-1"
+        },
+        {
+          "name": "Suspect character check (bench.py)",
+          "value": "PASS (0 suspect replies)"
+        }
+      ],
+      "notes": "Measured 2026-12-01 on 1x NVIDIA DGX Spark (GB10, 128 GB unified, sm_121) with Tessera (main 5a8e9123 + PR #1514 + PR #1515), EXLR8 all-K4 (88.21 GB weights), 1M (1,048,576) FP8 KV, DFly2 (--mtp 5), and native vision-bf16. Loaded in 18.3 s; 6.2 GiB available after boot and 4.0 GiB lowest MemAvailable post-128K prefill. Official bench.py --effort no_think: 38.9 code / 17.7 prose / 48.1 structured / 53.6 counting tok/s, 496 / 380 / 174 tok/s cold prefill (8K/32K/128K), 0 suspect replies."
+    }
+  ]
+}

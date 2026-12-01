@@ -1,0 +1,16 @@
+# Tencent Hy4-flash EXLR8 k4 (BF16 dense, FP8 KV, 4x1M) across 2x DGX Spark / GB10 (TP=2, 256 GB).
+name = "hy4-flash-gb10x2"
+about = "Hy4-flash EXLR8 k4 (BF16 dense) for 2x DGX Spark TP=2 with 4M pooled FP8 KV over ARX RoCEv2"
+
+[weights]
+hf = "kindlingai/Hy4-flash-exlr8-k2-k3-k4@e423a8517d2ea804d40bece8ec4929e6ff7f73b9"
+
+[serve]
+task = "generate"
+manifest = "k4"
+max_model_len = 1048576
+slots = 4
+kv_dtype = "fp8"
+kv_cache_tokens = 4194304
+moe = "tp"
+sums = "arx"

@@ -1,0 +1,15 @@
+# Tencent Hy4-flash EXLR8 k4 (BF16 dense, FP8 KV, DFly2, Vision) for 1x DGX Spark / GB10 (128 GB).
+name = "hy4-flash-gb10x1"
+about = "Hy4-flash EXLR8 k4 (BF16 dense) for 1x DGX Spark (128 GB) at 1M context with DFly2 and native vision"
+
+[weights]
+hf = "kindlingai/Hy4-flash-exlr8-k2-k3-k4@e423a8517d2ea804d40bece8ec4929e6ff7f73b9"
+
+[serve]
+task = "generate"
+manifest = "k4"
+max_model_len = 1048576
+slots = 1
+kv_dtype = "fp8"
+kv_cache_tokens = 1048576
+mtp = 5
