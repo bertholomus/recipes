@@ -17,10 +17,11 @@ All single-stream decode values below are quiet `n = 5` streaming pure-decode me
 
 ## Quickstart
 
-1. Build or install **Tessera** (macOS Metal build including [#1536](https://github.com/kindlingai/tessera/pull/1536)–[#1540](https://github.com/kindlingai/tessera/pull/1540)):
-
+1. Build **Tessera** (Metal is the default backend on macOS). Until [#1536](https://github.com/kindlingai/tessera/pull/1536)–[#1540](https://github.com/kindlingai/tessera/pull/1540) land, build the branch these numbers were measured on ([bertholomus/tessera `inkling2-mac24`](https://github.com/bertholomus/tessera/tree/inkling2-mac24) @ `661c3b40`, the build the five PRs were split from):
 ```bash
-cargo build --release --features metal --bin tesserax
+git clone --branch inkling2-mac24 https://github.com/bertholomus/tessera.git
+cd tessera && git checkout 661c3b40463b38a6264b6b25b8f8a7884402b758
+cargo build --release --bin tesserax
 ```
 
 2. Download the EXLR8 `bit225` weights (includes the bundled `279 MB` `dflash2-melded.safetensors` drafter) from [kindlingai/inkling-2-mini-exlr8-bit225](https://huggingface.co/kindlingai/inkling-2-mini-exlr8-bit225) (`15.81 GB` on disk):
