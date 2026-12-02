@@ -31,6 +31,8 @@ ARGS=(
   --slots 4
   --max-batch-rows 512
   --reuse-prefix
+  --shape lanes_metal:mrow_simds=2
+  --shape lanes_metal:wide_simds=4
 )
 
 if [[ "$USE_DRAFT" == "1" ]]; then
