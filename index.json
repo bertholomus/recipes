@@ -3010,7 +3010,7 @@
       "count": 1,
       "variant": "exlr8-tessera",
       "status": "stable",
-      "updated_at": "2026-11-30T11:08:55-06:00",
+      "updated_at": "2026-12-03T10:47:44-05:00",
       "kindling": {
         "version": 1,
         "id": "inkling-2-mini-exlr8-tessera-1x-spark",
@@ -3120,7 +3120,7 @@
       "count": 1,
       "variant": "exlr8-tessera",
       "status": "stable",
-      "updated_at": "2026-12-03T15:09:27Z",
+      "updated_at": "2026-12-03T10:47:44-05:00",
       "kindling": {
         "version": 1,
         "id": "inkling-2-mini-exlr8-tessera-1x-mac-mini-m4",
@@ -3130,6 +3130,11 @@
         "summary": "Inkling-2-Mini (26.4B-A3.4B looped MoE, 48 virtual layers, multimodal ViT) EXLR8 bit225 on a stock 24 GB Apple Mac mini (M4) with native Tessera Metal, 262K FP8 paged context, 4 concurrent slots, and bundled 279 MB melded DFlash2: 35.2 tok/s code, 26.2 tok/s prose, 30.8 tok/s structured, 36.5 tok/s math, 40.9 tok/s 4-stream aggregate, 194.2 tok/s 4K prefill, 1080p vision on 262K KV (17.38 s), and 10/10 known-answer QA (0.036584 KL vs BF16).",
         "model": "kindlingai/inkling-2-mini-exlr8-bit225",
         "weights_commit": "13a7cf934dfa21be1c3bc897c76a3bc967bee98f",
+        "tessera": {
+          "backend": "metal",
+          "bytes": 18759762432,
+          "tesserax": ">=0.4.21"
+        },
         "hardware": "Mac mini (M4)",
         "stack": [
           "Tessera",
@@ -3231,7 +3236,7 @@
       "count": 1,
       "variant": "exlr8-tessera",
       "status": "stable",
-      "updated_at": "2026-11-30T11:05:13-06:00",
+      "updated_at": "2026-12-03T10:47:44-05:00",
       "kindling": {
         "version": 1,
         "id": "inkling-2-mini-exlr8-tessera-1x-mac-mini-m4-pro",
@@ -3241,6 +3246,11 @@
         "summary": "Inkling-2-Mini EXLR8 bit225 on an Apple Mac mini (M4 Pro) with native Tessera Metal + DFlash speculative decoding: 34.3 tok/s single-stream decode (0.49s TTFT), 61.6 tok/s 4-stream aggregate decode (0.82s TTFT), and 93.10% pooled on 1,362-task eval.",
         "model": "kindlingai/inkling-2-mini-exlr8-bit225",
         "weights_commit": "13a7cf934dfa21be1c3bc897c76a3bc967bee98f",
+        "tessera": {
+          "backend": "metal",
+          "bytes": 30632693248,
+          "tesserax": ">=0.4.15"
+        },
         "hardware": "Mac mini (M4 Pro)",
         "stack": [
           "Tessera",
@@ -3572,7 +3582,7 @@
       "count": 1,
       "variant": "exlr8-tessera",
       "status": "stable",
-      "updated_at": "2026-11-30T11:05:13-06:00",
+      "updated_at": "2026-12-03T10:47:44-05:00",
       "kindling": {
         "version": 1,
         "id": "inkling-2-mini-exlr8-tessera-1x-rtx5090",
@@ -3582,6 +3592,11 @@
         "summary": "Inkling-2-Mini EXLR8 bit225 on a single NVIDIA RTX 5090 (32 GB) with Tessera CUDA + DFlash: 504.7 Math / 426.0 JSON / 343.8 Code / 249.1 Prose tok/s C=1 decode, 597.2 C=4 / 821.8 C=6 thinking sum decode (659.5 agg), 13,470 tok/s 16K / 13,029 tok/s 32K prefill, 27.98 GiB VRAM loaded across 6 concurrent slots, and 93.10% pooled on 1,362-task eval.",
         "model": "kindlingai/inkling-2-mini-exlr8-bit225",
         "weights_commit": "13a7cf934dfa21be1c3bc897c76a3bc967bee98f",
+        "tessera": {
+          "backend": "cuda",
+          "bytes": 18174920960,
+          "tesserax": ">=0.4.15"
+        },
         "hardware": "RTX 5090 (32 GB)",
         "stack": [
           "Tessera",
