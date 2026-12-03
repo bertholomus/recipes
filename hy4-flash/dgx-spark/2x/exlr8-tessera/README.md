@@ -2,21 +2,20 @@
 
 ![Recipe Card](docs/card.png)
 
-Native tensor-parallel (`TP=2`) CUDA inference for **Tencent Hy4-flash (220B-A12B)** — 155.5B MoE backbone (all-K4 EXLR8), 63.5B Engram table, and 0.43B native BF16 vision tower — across **two NVIDIA DGX Sparks (256 GB total)** linked over ConnectX-7 RoCEv2 (`--sums arx`) with **4 concurrent 1M-context slots (`4,194,304` FP8 KV tokens)** using [Tessera](https://github.com/kindlingai/tessera).
+Native tensor-parallel (`TP=2`) CUDA inference for **Tencent Hy4-flash (220B-A12B)** — 155.5B MoE backbone (all-K4 EXLR8), 63.5B Engram table, 0.43B native BF16 vision tower, and 0.85B built-in **DFly2** speculative drafter — across **two NVIDIA DGX Sparks (256 GB total)** linked over ConnectX-7 RoCEv2 (`--sums arx`) with **11M (`11× 1M`) pooled INT4 KV**, MXFP8 weights, BF16 compute, and continuous-batched **BatchDfly** using [Tessera](https://github.com/kindlingai/tessera) (**zero env vars required**).
 
 ## Results
 
-Measured 2026-12-01 on 2× NVIDIA DGX Spark (GB10, 128 GB each, `sm_121`) over dual-lane 200GbE ConnectX-7 RoCEv2 (`--moe tp --sums arx`) using `bench.py --effort no_think`:
+Measured 2026-12-02 on 2× NVIDIA DGX Spark (GB10, 128 GB each, `sm_121`) over dual-lane 200GbE ConnectX-7 RoCEv2 (`--moe tp --sums arx`) using `bench.py --effort no_think` (benchmarked at `12× 1M` = `12,582,912` tokens, `122/123 GiB` per rank; recipe defaults to `11× 1M` for `~6.5 GiB` OS headroom/rank):
 
-- **Continuous-Batched Concurrency (`4×1M` slots):** **`14.6 tok/s`** (`C=1`, `0.21 s` TTFT), **`24.3 tok/s`** (`C=2`, `0.58 s` TTFT), **`34.3 tok/s`** (`C=4`, `0.55 s` p50 TTFT).
-- **Cold Prefill:** **`668 tok/s`** at 8K (`12.32 s`), **`487 tok/s`** at 32K (`67.23 s`), **`193 tok/s`** at 128K (`677.90 s`).
-- **Single-Stream Decode (`4×1M`, non-speculative):** **`14.8 tok/s`** code, **`14.7 tok/s`** prose, **`15.0 tok/s`** structured, **`15.5 tok/s`** counting.
-- **Optional DFly2 (`--slots 1 --mtp 5`, short-context decode):** Measured on the same 2× Spark pair at **`47.2 tok/s`** code, **`22.2 tok/s`** prose, **`59.4 tok/s`** structured, **`64.5 tok/s`** counting *(note: long-context `>= 8K` TP=2 `--mtp 5` awaits deterministic MoE prefill reduction in `cuda-rocm-trellis/src/prefill.cu`; use the default `4×1M` config for full 1M long-context serving)*.
-- **Memory, Boot & Verification:** **`56.6 s`** warm boot; **`30 GiB`** lowest `MemAvailable` per Spark post-128K prefill; 100% passkey recall on ~28.7K-token needle; `0` suspect replies.
+- **Decode (`C=1`, BatchDfly `k=5`, all-K4):** **`71.7 tok/s`** code, **`32.4 tok/s`** prose, **`92.7 tok/s`** structured, **`102.9 tok/s`** counting (`TTFT 160 ms`).
+- **Continuous-Batched Concurrency (`BatchDfly`):** **`48.9 tok/s`** (`C=1`), **`81.5 tok/s`** (`C=2`), **`100.5 tok/s`** (`C=4`), **`122.5 tok/s`** (`C=8`, `0` failed, `1.05 s` p50 / `1.15 s` p90 TTFT).
+- **Cold Prefill (flat scaling):** **`1,154 tok/s`** at 8K (`7.12 s`), **`1,508 tok/s`** at 32K (`21.70 s`), **`1,525 tok/s`** at 128K (`86.04 s`).
+- **Verification:** **128K Needle PASS (`131,182` tok)**, **Count-200 PASS (3/3)**, **`0` suspect**.
 
 ## Quickstart
 
-1. Install **Tessera** (`v0.4.18+`, or build `kindlingai/tessera` with PR [#1514](https://github.com/kindlingai/tessera/pull/1514), PR [#1515](https://github.com/kindlingai/tessera/pull/1515), and PR [#1517](https://github.com/kindlingai/tessera/pull/1517)) on both DGX Sparks:
+1. Install **Tessera** (`kindlingai/tessera` `main` `a3bbeebd+` / `v0.5.1+`) on both DGX Sparks:
 
 ```bash
 curl -fsSL https://github.com/kindlingai/tessera/releases/latest/download/install.sh | sh
@@ -35,18 +34,18 @@ hf download kindlingai/Hy4-flash-exlr8-k2-k3-k4 \
 ```bash
 # On Node 2 (rank 1):
 tesserax --model ./Hy4-flash-exlr8 serve \
-  --manifest k4 --kv-dtype fp8 \
-  --max-model-len 1048576 --kv-cache-tokens 4194304 --slots 4 \
-  --moe tp --sums arx \
+  --manifest k4 --weight-dtype mxfp8 --dtype :operand=bf16 \
+  --kv-dtype int4 --max-model-len 1048576 --kv-cache-tokens 11534336 --slots 11 \
+  --mtp 5 --spec-len 5 --moe tp --sums arx \
   --rank 1 --peers <NODE0_IP>:29500,<NODE1_IP>:29500 \
   --verbs <NODE1_HCA0>:<GID>,<NODE1_HCA1>:<GID>
 
 # On Node 1 (rank 0, serves OpenAI API on :8100):
 tesserax --model ./Hy4-flash-exlr8 serve \
   --host 0.0.0.0 --port 8100 \
-  --manifest k4 --kv-dtype fp8 \
-  --max-model-len 1048576 --kv-cache-tokens 4194304 --slots 4 \
-  --moe tp --sums arx \
+  --manifest k4 --weight-dtype mxfp8 --dtype :operand=bf16 \
+  --kv-dtype int4 --max-model-len 1048576 --kv-cache-tokens 11534336 --slots 11 \
+  --mtp 5 --spec-len 5 --moe tp --sums arx \
   --rank 0 --peers <NODE0_IP>:29500,<NODE1_IP>:29500 \
   --verbs <NODE0_HCA0>:<GID>,<NODE0_HCA1>:<GID> \
   --served-model-name hy4-flash
@@ -56,24 +55,26 @@ tesserax --model ./Hy4-flash-exlr8 serve \
 
 - **2× NVIDIA DGX Spark (GB10, 128 GB each, 256 GB total)** linked over ConnectX-7 RoCEv2 (`sm_121`)
 - **~175 GB** free local NVMe per node for `dense` + `index` + `k4` + `engram` (or ~252 GB for the full pack)
-- **Tessera** (`kindlingai/tessera` with PR #1514 + PR #1515 + PR #1517 / `v0.4.18+`)
+- **Tessera** (`kindlingai/tessera` `main` `a3bbeebd+` / `v0.5.1+`)
 
 ## Settings
 
 | Flag | Value | Purpose |
 |---|---|---|
-| `--manifest` | `k4` | All-K4 routed & shared + BF16 dense (sharded TP=2 across 2 Sparks) |
-| `--kv-dtype` | `fp8` | FP8 MLA latent KV cache (`~35.6 GB` per Spark for 4M tokens) |
+| `--manifest` | `k4` | All-K4 routed & shared + MXFP8 dense (sharded TP=2 across 2 Sparks) |
+| `--weight-dtype` | `mxfp8` | MXFP8 dense weights for faster TP=2 decode and extra KV headroom |
+| `--dtype` | `:operand=bf16` | BF16 Blackwell Tensor Core activations |
+| `--kv-dtype` | `int4` | INT4 MLA latent KV + FP8 GroupIndex cache (`~5.1 GiB` per 1M tokens) |
 | `--max-model-len` | `1048576` | Full native 1M context per slot |
-| `--kv-cache-tokens` | `4194304` | 4×1M pooled FP8 KV capacity (`30 GiB` OS headroom per Spark) |
-| `--slots` | `4` | 4 concurrent continuous-batched 1M slots |
-| `--moe` | `tp` | Tensor-parallel MoE sharding across 2 ranks |
-| `--sums` | `arx` | GPU-direct RoCEv2 all-reduce over ConnectX-7 (`--verbs`) |
+| `--kv-cache-tokens` | `11534336` | `11× 1M` pooled INT4 KV capacity (`~6.5 GiB` OS headroom/rank; `12× 1M` also fits) |
+| `--slots` | `11` | 11 concurrent continuous-batched 1M slots |
+| `--mtp` / `--spec-len` | `5` / `5` | Built-in 0.85B DFly2 continuous-batched drafter (`BatchDfly`, sliding ring) |
+| `--moe` / `--sums` | `tp` / `arx` | Tensor-parallel MoE sharding + GPU-direct RoCEv2 all-reduce (`--verbs`) |
 
 ## Other sizes
 
-- Running on a single Spark? See the [1× DGX Spark Tessera recipe](../../1x/exlr8-tessera/README.md) (`38.9 tok/s` code with DFly2).
-- Running on a 96 GB workstation GPU? See the [1× RTX PRO 6000 Tessera recipe](../../../rtx-pro-6000/1x/exlr8-tessera/README.md) (`161.5 tok/s` code with DFly2).
+- Running on a single Spark? See the [1× DGX Spark Tessera recipe](../../1x/exlr8-tessera/README.md) (`5× 1M` INT4 KV, `47.6 tok/s` code).
+- Running on a 96 GB workstation GPU? See the [1× RTX PRO 6000 Tessera recipe](../../../rtx-pro-6000/1x/exlr8-tessera/README.md) (`3× 1M` INT4 KV, `217.1 tok/s` code).
 
 ## Help
 
@@ -81,7 +82,7 @@ Open an issue on [kindlingai/tessera](https://github.com/kindlingai/tessera/issu
 
 ## Engine pin
 
-- Engine: [kindlingai/tessera](https://github.com/kindlingai/tessera) `main` (`5a8e9123ad371dba2371ad363d090c15666e21ad`) + PR [#1514](https://github.com/kindlingai/tessera/pull/1514) + PR [#1515](https://github.com/kindlingai/tessera/pull/1515) + PR [#1517](https://github.com/kindlingai/tessera/pull/1517) (`v0.4.18+`)
+- Engine: [kindlingai/tessera](https://github.com/kindlingai/tessera) `main` (`a3bbeebd988e7890d106cd37e9a40e9684524509` / `v0.5.1+`, includes PRs [#1741](https://github.com/kindlingai/tessera/pull/1741), [#1742](https://github.com/kindlingai/tessera/pull/1742), [#1743](https://github.com/kindlingai/tessera/pull/1743), [#1612](https://github.com/kindlingai/tessera/pull/1612), [#1694](https://github.com/kindlingai/tessera/pull/1694))
 - Weights: [kindlingai/Hy4-flash-exlr8-k2-k3-k4](https://huggingface.co/kindlingai/Hy4-flash-exlr8-k2-k3-k4) (`e423a8517d2ea804d40bece8ec4929e6ff7f73b9`)
 
 ## License
