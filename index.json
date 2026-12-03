@@ -2206,7 +2206,7 @@
       "count": 4,
       "variant": "nvfp4-vllm",
       "status": "retired",
-      "updated_at": "2026-11-25T12:38:04-05:00",
+      "updated_at": "2026-12-03T14:22:54Z",
       "kindling": {
         "version": 1,
         "id": "glm-5.3-flash-gx10",
