@@ -26,7 +26,7 @@ git sparse-checkout set glm-5.3/dgx-spark/3x/exlr8-gr8 && cd glm-5.3/dgx-spark/3
 <!-- recipes:index:start -->
 <!-- Written by tools/build_index.py from each recipe's kindling.json and models.json. Edits here are overwritten. -->
 
-33 recipes across 13 models and 4 hardware targets. Default config per recipe, all speeds in tok/s: **C1 Decode** is single-session decode (code workload), **C4 Decode** is 4-session aggregate decode (per-stream in parentheses when measured, or closest measured concurrency), **Prefill** is cold prefill at 8K (other prompt length noted), and **Max context** is the longest request (tokens).
+34 recipes across 13 models and 5 hardware targets. Default config per recipe, all speeds in tok/s: **C1 Decode** is single-session decode (code workload), **C4 Decode** is 4-session aggregate decode (per-stream in parentheses when measured, or closest measured concurrency), **Prefill** is cold prefill at 8K (other prompt length noted), and **Max context** is the longest request (tokens).
 
 | Model | Size | Hardware | C1 Decode | C4 Decode | Prefill | Max context | Engine | Build | Recipe | Status |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -48,6 +48,7 @@ git sparse-checkout set glm-5.3/dgx-spark/3x/exlr8-gr8 && cd glm-5.3/dgx-spark/3
 | [**Hy4-flash**](hy4-flash/rtx-pro-6000/1x/exlr8-tessera) | 220B-A12B | 1× RTX PRO 6000 Blackwell (96 GB) | 217.1 | 248.6 (104.9/s) | 3,006 | 1,048,576 | tessera | Tessera · EXLR8 bit350-v3, 3M INT4 KV, BatchDfly | [`hy4-flash-exlr8-tessera-1x-rtx-pro-6000`](hy4-flash/rtx-pro-6000/1x/exlr8-tessera) | stable |
 | [**Inkling-2-Mini**](inkling-2-mini/dgx-spark/1x/exlr8-gr8) | 26.4B-A3.4B | 1× DGX Spark (GB10) | 109.3 | 200.6 (67.3/s) | 3,328 | 1,048,576 | gr8 v1.7.1 | exlr8 bit225, DFlash, FP8 KV (1M / 2.62M pool) | [`inkling-2-mini-exlr8-1x-spark`](inkling-2-mini/dgx-spark/1x/exlr8-gr8) | stable |
 | [**Inkling-2-Mini**](inkling-2-mini/dgx-spark/1x/exlr8-tessera) | 26.4B-A3.4B | 1× DGX Spark (GB10) | 90.8 | 231.8 (57.9/s) | 2,830 | 1,048,576 | tessera | Tessera · EXLR8 bit225, 1M ctx, FP8 KV, DFlash | [`inkling-2-mini-exlr8-tessera-1x-spark`](inkling-2-mini/dgx-spark/1x/exlr8-tessera) | stable |
+| [**Inkling-2-Mini**](inkling-2-mini/mac-mini-m4/1x/exlr8-tessera) | 26.4B-A3.4B | 1× Mac mini (M4) | 35.2 | 40.9 (12.4/s) | 194.2 (4,715) | 262,144 | tessera | Tessera Metal · EXLR8 bit225, DFlash2 Melded, Vision | [`inkling-2-mini-exlr8-tessera-1x-mac-mini-m4`](inkling-2-mini/mac-mini-m4/1x/exlr8-tessera) | stable |
 | [**Inkling-2-Mini**](inkling-2-mini/mac-mini-m4-pro/1x/exlr8-tessera) | 26.4B-A3.4B | 1× Mac mini (M4 Pro) | 34.3 | 61.6 (15.4/s) | – | 32,768 | tessera | Tessera Metal · EXLR8 bit225, DFlash | [`inkling-2-mini-exlr8-tessera-1x-mac-mini-m4-pro`](inkling-2-mini/mac-mini-m4-pro/1x/exlr8-tessera) | stable |
 | [**Inkling-2-Mini**](inkling-2-mini/rtx-5090/1x/exlr8-gr8) | 26.4B-A3.4B | 1× RTX 5090 | 328.1 | 777 (213.8/s) | 9,580 | 65,536 | gr8 main@2c221e9 | exlr8, DFlash, 262K KV | [`inkling-2-mini-exlr8-1x-rtx5090`](inkling-2-mini/rtx-5090/1x/exlr8-gr8) | stable |
 | [**Inkling-2-Mini**](inkling-2-mini/rtx-5090/1x/exlr8-tessera) | 26.4B-A3.4B | 1× RTX 5090 | 343.8 | 597.2 (149.3/s) | 8,925 | 32,768 | tessera | Tessera · EXLR8 bit225, FP8 KV, DFlash | [`inkling-2-mini-exlr8-tessera-1x-rtx5090`](inkling-2-mini/rtx-5090/1x/exlr8-tessera) | stable |
