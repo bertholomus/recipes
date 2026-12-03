@@ -11,6 +11,9 @@
   "glm-5.3-flash": {
     "params": "320B-A18B"
   },
+  "hy4-flash": {
+    "params": "220B-A12B"
+  },
   "inkling-2-mini": {
     "params": "26.4B-A3.4B"
   },
