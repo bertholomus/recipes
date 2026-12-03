@@ -14,6 +14,8 @@ Measured 2026-12-02 on 1× NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Editi
 - **Memory & Headroom:** **`90,904–91,378 / 97,887 MiB`** live VRAM (**`5.7–6.2 GiB`** free headroom) with full **`3M` (`3,145,728`) INT4 KV** (`4` slots) + DFly2 + vision-bf16 loaded; zero prefill warm warnings.
 - **Quality & Correctness:** **GSM8K `98.0%` (`245/250`)**, **HumanEval `95.7%` (`157/164`)**, **128K Needle PASS (`130,907` tok)**, **Count-200 PASS (3/3)**, **`0` suspect**.
 
+![KL Divergence vs VRAM](docs/kl-curve.png)
+
 ## Quickstart
 
 1. Install **Tessera** (`kindlingai/tessera` `main` `a3bbeebd+` / `v0.5.1+`):

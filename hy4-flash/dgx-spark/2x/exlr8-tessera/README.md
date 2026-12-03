@@ -13,6 +13,8 @@ Measured 2026-12-02 on 2× NVIDIA DGX Spark (GB10, 128 GB each, `sm_121`) over d
 - **Cold Prefill (flat scaling):** **`1,154 tok/s`** at 8K (`7.12 s`), **`1,508 tok/s`** at 32K (`21.70 s`), **`1,525 tok/s`** at 128K (`86.04 s`).
 - **Verification:** **128K Needle PASS (`131,182` tok)**, **Count-200 PASS (3/3)**, **`0` suspect**.
 
+![KL Divergence vs VRAM](docs/kl-curve.png)
+
 ## Quickstart
 
 1. Install **Tessera** (`kindlingai/tessera` `main` `a3bbeebd+` / `v0.5.1+`) on both DGX Sparks:
