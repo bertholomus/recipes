@@ -20,6 +20,15 @@
       "M4 Pro"
     ]
   },
+  "rtx-pro-6000": {
+    "name": "RTX PRO 6000 Blackwell (96 GB)",
+    "unit": "GPU",
+    "aliases": [
+      "PRO 6000",
+      "RTX PRO 6000",
+      "RTX PRO 6000 Blackwell Max-Q"
+    ]
+  },
   "mac-mini-m4": {
     "name": "Mac mini (M4)",
     "unit": "Mac",
