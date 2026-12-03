@@ -2382,7 +2382,7 @@
       "count": 1,
       "variant": "exlr8-tessera",
       "status": "stable",
-      "updated_at": "2026-12-03T06:19:11Z",
+      "updated_at": "2026-12-02T23:00:13-08:00",
       "kindling": {
         "version": 1,
         "id": "hy4-flash-exlr8-tessera-1x-spark",
@@ -2488,7 +2488,7 @@
       "count": 2,
       "variant": "exlr8-tessera",
       "status": "stable",
-      "updated_at": "2026-12-03T06:19:11Z",
+      "updated_at": "2026-12-02T23:00:13-08:00",
       "kindling": {
         "version": 1,
         "id": "hy4-flash-exlr8-tessera-2x-spark",
@@ -2595,7 +2595,7 @@
       "count": 1,
       "variant": "exlr8-tessera",
       "status": "stable",
-      "updated_at": "2026-12-03T06:19:11Z",
+      "updated_at": "2026-12-02T23:00:13-08:00",
       "kindling": {
         "version": 1,
         "id": "hy4-flash-exlr8-tessera-1x-rtx-pro-6000",
