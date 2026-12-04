@@ -35,6 +35,9 @@
   "qwen3.8-flash-next": {
     "params": "180B-A6B"
   },
+  "qwen4-35b-a3b": {
+    "params": "35B-A3B"
+  },
   "sage-s2.1-flash": {
     "params": "320B-A18B"
   },
